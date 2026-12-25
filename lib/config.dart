@@ -25,7 +25,7 @@ class AppConfig {
   /// 客户端版本
   /// ★ 版本号规则（老大 2026-12-14）：每次新增功能 patch 位 +1（如 0.1.1 → 0.1.2），
   ///   打安装包时同步改：本文件 appVersion、pubspec.yaml 的 version、windows/install.iss 的 AppVersion + OutputBaseFilename。
-  static const String appVersion = '0.1.24';
+  static const String appVersion = '0.1.25';
 
   /// ★ 隐私政策 / 服务条款（跳转 App 服务端 Web 页，内容由服务端维护）
   static const String privacyUrl = '$baseUrl/privacy';

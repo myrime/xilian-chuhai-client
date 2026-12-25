@@ -20,6 +20,12 @@ Future<void> main() async {
     exit(0);
   }
 
+  // ★ 安卓冷启动清理陈旧隧道：进程被前台服务续命后（最近任务划掉再打开），
+  //   旧 VpnService/通知可能残留；启动即停掉，保证每次冷启动状态干净。
+  if (Platform.isAndroid) {
+    await ProxyService.instance.cleanupStaleTunnelOnStartup();
+  }
+
   await ApiClient.instance.restore();
   runApp(const XilianApp());
 }
@@ -50,7 +56,11 @@ class _XilianAppState extends State<XilianApp> {
 
   Future<AppExitResponse> _onExitRequested() async {
     // ★ 根治孤儿进程：App 点 × 关闭前先断开代理（杀 mihomo + 恢复系统代理）
-    await ProxyService.instance.disconnect();
+    //   加 3 秒上限：断开路径若卡死（内核 stop 阻塞），强制退出——
+    //   进程死亡同样会带走前台服务与通知，不留常驻 VPN。
+    try {
+      await ProxyService.instance.disconnect().timeout(const Duration(seconds: 3));
+    } catch (_) {}
     return AppExitResponse.exit;
   }
 

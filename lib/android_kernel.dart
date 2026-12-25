@@ -36,6 +36,18 @@ class AndroidKernel {
   /// 连接状态（Dart 视角：隧道已建立且内核已应用配置）
   bool get connected => _connected;
 
+  /// ★ 仅安卓：查询 Kotlin 侧 VpnService 是否仍有存活隧道。
+  ///   用于冷启动清理：进程被前台服务续命后（如从最近任务划掉再打开），
+  ///   旧隧道/旧通知可能残留，与新引擎的"未连接"状态不一致。
+  Future<bool> isTunRunning() async {
+    _ensureChannel();
+    try {
+      return await _channel.invokeMethod<bool>('isVpnRunning') ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// 当前隧道 fd（未连接为 -1）。热重载时 tun 段不变，fd 复用。
   int get currentFd => _currentFd;
 

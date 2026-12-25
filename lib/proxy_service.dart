@@ -82,6 +82,23 @@ class ProxyService {
 
   // ── 连接 / 断开 ────────────────────────────────────────────
 
+  /// ★ 仅安卓：冷启动清理陈旧隧道。
+  ///   进程被前台服务续命时（从最近任务划掉再打开），旧 VpnService/通知残留，
+  ///   与新引擎"未连接"状态不一致（表现为：通知常驻、界面状态错乱）。
+  ///   启动时若 Kotlin 侧隧道存活而本会话未连接 → 确定性停掉，保证干净起步。
+  Future<void> cleanupStaleTunnelOnStartup() async {
+    if (!Platform.isAndroid) return;
+    try {
+      final running = await AndroidKernel.instance.isTunRunning();
+      debugPrint('[proxy] startup stale-tunnel check: running=$running');
+      if (running) {
+        await AndroidKernel.instance.disconnect();
+      }
+    } catch (e) {
+      debugPrint('[proxy] startup stale-tunnel cleanup skipped: $e');
+    }
+  }
+
   /// 连接：拉订阅 token → 固化模板生成配置 → 启动内核 → 探测端口 → 设系统代理
   /// [scene] 'rule'=获客 / 'live'=直播；[refresh] 是否强制刷新订阅（切场景用缓存更快）
   Future<void> connect({String? scene, bool refresh = true}) async {
