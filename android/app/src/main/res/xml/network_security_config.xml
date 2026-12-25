@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 订阅面板/控制面可能使用自签或内网证书，允许全部明文与信任用户证书。
+     本客户端为商业代理客户端，流量均经用户自有订阅隧道，配置从宽以免阻断。 -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system"/>
+            <certificates src="user"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>
