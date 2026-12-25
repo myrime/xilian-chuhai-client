@@ -84,7 +84,10 @@ dns:
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter-mode: blacklist
-  fake-ip-filter: [+.lan, +.local, +.the9.city, +.laoning.vip, +.rv-sdwan.com, 'geosite:cn']
+  # ★ 不含 geosite:cn：该条目会强制内核启动时从 GitHub 拉 GeoSite.dat，
+  #   国内设备 GitHub 不可达 → 内核启动致命失败（2026-12-25 真机实证）。
+  #   国内分流由下方 RULE-SET,Domestic 按域名匹配承担，行为不变。
+  fake-ip-filter: [+.lan, +.local, +.the9.city, +.laoning.vip, +.rv-sdwan.com]
   nameserver:
     - 119.29.29.29
     - 223.5.5.5

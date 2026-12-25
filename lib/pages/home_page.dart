@@ -235,17 +235,19 @@ class _HomePageState extends State<HomePage> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _tabItem(0, Icons.bolt, '加速', '出站国家与速率'),
-            _tabItem(1, Icons.widgets, '套餐', '流量带宽与到期'),
-            _tabItem(2, Icons.verified, '合规', '实名放行与留痕'),
-            _tabItem(3, Icons.person, '我的', '账户与设置'),
+            // ★ 只保留主标签：手机窄屏下带小字会整行溢出裁切，
+            //   导致第 4 个「我的」Tab 被裁出屏幕（老大 2026-12-25 定案）。
+            _tabItem(0, Icons.bolt, '加速'),
+            _tabItem(1, Icons.widgets, '套餐'),
+            _tabItem(2, Icons.verified, '合规'),
+            _tabItem(3, Icons.person, '我的'),
           ],
         ),
       ),
     );
   }
 
-  Widget _tabItem(int index, IconData icon, String label, String sub) {
+  Widget _tabItem(int index, IconData icon, String label) {
     final selected = _tab == index;
     return InkWell(
       onTap: () => _go(switch (index) {
@@ -274,8 +276,6 @@ class _HomePageState extends State<HomePage> {
                     fontSize: 12,
                     fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
                     color: selected ? Colors.white : AppTheme.textSecondary)),
-            Text(sub,
-                style: const TextStyle(fontSize: 9, color: AppTheme.textMuted)),
           ],
         ),
       ),

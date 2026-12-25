@@ -5,13 +5,13 @@
 
 [Setup]
 AppName=犀联出海
-AppVersion=0.1.23
+AppVersion=0.1.24
 AppPublisher=犀联出海
 AppPublisherURL=https://shop.the9.city
 DefaultDirName={autopf}\XilianApp
 DefaultGroupName=犀联出海
 OutputDir=..\installer
-OutputBaseFilename=XilianApp-Setup-0.1.23
+OutputBaseFilename=XilianApp-Setup-0.1.24
 Compression=lzma2
 SolidCompression=yes
 ArchitecturesInstallIn64BitMode=x64compatible
